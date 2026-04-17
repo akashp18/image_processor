@@ -1,0 +1,9 @@
+rembg[cpu]
+pillow
+pydantic
+pydantic-settings
+streamlit
+watchdog
+psutil
+pytest
+onnxruntime

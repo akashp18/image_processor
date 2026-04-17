@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "core_image_processor"
+version = "1.0.0"
+description = "Professional-grade image processing pipeline for batch background removal and clarity enhancement."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "CoreImageProcessor Contributors" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "rembg[cpu]>=2.0.50",
+    "pillow>=10.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "streamlit>=1.30.0",
+    "watchdog>=3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-mock>=3.11.0",
+    "ruff>=0.1.0",
+    "pre-commit>=3.5.0",
+    "mypy>=1.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["core_image_processor"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Enable Pyflakes (E), Mccabe (C90), Isort (I), and Bugbear (B)
+select = ["E", "F", "I", "N", "B", "W", "UP"]
+ignore = ["N802", "N806"] # Allow non-pep8 function/variable names for image processing math if needed
+
+[tool.ruff.lint.isort]
+known-first-party = ["core_image_processor"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+exclude = ["venv", "tests"]
